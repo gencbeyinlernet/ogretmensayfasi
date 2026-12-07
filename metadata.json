@@ -1,0 +1,6 @@
+{
+  "name": "Öğretmen Çalışma Paneli",
+  "description": "Öğrenci takibi, görsel arşivi, canlı saat, takvim ve ders notları için kişisel öğretmen yönetim paneli.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
