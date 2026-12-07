@@ -25,8 +25,8 @@ export const DEFAULT_GAMES: TeacherGame[] = [
   },
 ];
 
-export const STUDENT_CSV_ASSET_PATH = '/assets/aistudio/__renci_Takip_94d31a30';
-export const ARCHIVE_ASSET_PATH = '/assets/aistudio/Yapay_Zke_a_Payla__mlar_m_f1945cd6';
+export const STUDENT_CSV_ASSET_PATH = './assets/aistudio/__renci_Takip_94d31a30';
+export const ARCHIVE_ASSET_PATH = './assets/aistudio/Yapay_Zke_a_Payla__mlar_m_f1945cd6';
 
 export const DEFAULT_STUDENT_DATA: StudentSheetData = {
   columns: ['1', '2', '3', '4', '5'],
