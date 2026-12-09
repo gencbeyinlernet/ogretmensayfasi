@@ -89,8 +89,8 @@ export function loadLinks(): TeacherLinks {
     }
     const parsed = JSON.parse(raw);
     return {
-      studentTrackerUrl: typeof parsed.studentTrackerUrl === 'string' ? parsed.studentTrackerUrl : '',
-      archiveFolderUrl: typeof parsed.archiveFolderUrl === 'string' ? parsed.archiveFolderUrl : '',
+      studentTrackerUrl: typeof parsed?.studentTrackerUrl === 'string' ? parsed.studentTrackerUrl : '',
+      archiveFolderUrl: typeof parsed?.archiveFolderUrl === 'string' ? parsed.archiveFolderUrl : '',
     };
   } catch {
     return { studentTrackerUrl: '', archiveFolderUrl: '' };

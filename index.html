@@ -4,9 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Öğretmen Çalışma Paneli — Burak</title>
-    <meta name="description" content="Öğrenci takibi, görsel arşivi, canlı saat, takvim ve ders notları için kişisel öğretmen yönetim paneli." />
+    <meta
+      name="description"
+      content="Öğrenci takibi, görsel arşivi, oyunlarım, canlı saat, takvim ve ders notları için kişisel öğretmen yönetim paneli."
+    />
     <meta property="og:title" content="Öğretmen Çalışma Paneli — Burak" />
-    <meta property="og:description" content="Öğrenci takibi, görsel arşivi, canlı saat, takvim ve ders notları için kişisel öğretmen yönetim paneli." />
+    <meta
+      property="og:description"
+      content="Öğrenci takibi, görsel arşivi, oyunlarım, canlı saat, takvim ve ders notları için kişisel öğretmen yönetim paneli."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,10 +21,3273 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --bg-canvas: #f6f7f9;
+        --bg-surface: #ffffff;
+        --bg-muted: #f1f5f9;
+        --bg-subtle: #f8fafc;
+        --border-subtle: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --accent: #1e3a8a;
+        --accent-hover: #1e40af;
+        --accent-soft: #eff6ff;
+        --accent-soft-hover: #dbeafe;
+        --accent-border: #bfdbfe;
+        --danger: #dc2626;
+        --danger-soft: #fef2f2;
+        --success: #15803d;
+        --success-soft: #f0fdf4;
+        --success-border: #bbf7d0;
+        --warning: #b45309;
+        --warning-soft: #fffbeb;
+        --warning-border: #fde68a;
+        --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
+        font-family: var(--font-display);
+      }
+
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Login Screen */
+      .login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 16px;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 32px;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .brand-icon-sm {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .login-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+
+      .login-subtitle {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #334155;
+        margin-bottom: 6px;
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      .input-icon-left {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        pointer-events: none;
+        display: flex;
+      }
+
+      .input-btn-right {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 0;
+        padding: 6px;
+        color: #94a3b8;
+        cursor: pointer;
+        border-radius: 6px;
+        display: flex;
+      }
+
+      .input-btn-right:hover {
+        color: #334155;
+      }
+
+      .input-control {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        color: var(--text-primary);
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+
+      .input-control.has-left {
+        padding-left: 38px;
+      }
+
+      .input-control.has-right {
+        padding-right: 40px;
+      }
+
+      .input-control:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+      }
+
+      .input-subtle {
+        background: var(--bg-subtle);
+        border-color: var(--border-subtle);
+      }
+
+      .input-subtle:focus {
+        background: var(--bg-surface);
+      }
+
+      .alert-error {
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--danger-soft);
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        font-size: 13px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+      }
+
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-dark {
+        background: #0f172a;
+        color: #fff;
+      }
+
+      .btn-dark:hover {
+        background: #1e293b;
+      }
+
+      .btn-outline {
+        background: #fff;
+        color: #334155;
+        border-color: var(--border-subtle);
+      }
+
+      .btn-outline:hover {
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+      }
+
+      .btn-soft {
+        background: var(--bg-muted);
+        color: #334155;
+      }
+
+      .btn-soft:hover {
+        background: var(--border-subtle);
+      }
+
+      .btn-blue-soft {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .btn-blue-soft:hover {
+        background: var(--accent-soft-hover);
+      }
+
+      .btn:disabled {
+        background: var(--border-subtle);
+        color: #94a3b8;
+        cursor: not-allowed;
+      }
+
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        border-radius: 6px;
+        border: 0;
+        background: transparent;
+        color: #94a3b8;
+        cursor: pointer;
+        transition: background-color 0.15s, color 0.15s;
+      }
+
+      .icon-btn:hover {
+        background: var(--bg-muted);
+        color: #334155;
+      }
+
+      .icon-btn.active {
+        background: var(--accent-soft-hover);
+        color: var(--accent);
+      }
+
+      .icon-btn.danger:hover {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      /* App Shell Layout */
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.45);
+        z-index: 30;
+      }
+
+      .sidebar {
+        width: 268px;
+        background: var(--bg-surface);
+        border-right: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-shrink: 0;
+        z-index: 40;
+      }
+
+      .sidebar-top {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .sidebar-brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .sidebar-brand-name {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .nav-group-label {
+        padding: 10px 12px 4px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #94a3b8;
+      }
+
+      .nav-row {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .nav-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 10px 14px;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        border: 0;
+        background: transparent;
+        color: #334155;
+        cursor: pointer;
+        white-space: nowrap;
+        text-align: left;
+        transition: background-color 0.15s, color 0.15s;
+      }
+
+      .nav-btn:hover {
+        background: var(--bg-muted);
+      }
+
+      .nav-btn.highlight {
+        background: var(--accent-soft);
+        color: #172554;
+      }
+
+      .nav-btn.highlight:hover {
+        background: var(--accent-soft-hover);
+      }
+
+      .nav-btn.active {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .nav-btn.active:hover {
+        background: var(--accent-hover);
+      }
+
+      .nav-ext-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        border-radius: 8px;
+        color: var(--text-secondary);
+        background: transparent;
+        flex-shrink: 0;
+        transition: background-color 0.15s, color 0.15s;
+      }
+
+      .nav-ext-btn:hover {
+        background: var(--bg-muted);
+        color: var(--text-primary);
+      }
+
+      .nav-ext-btn.blue {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .nav-ext-btn.blue:hover {
+        background: var(--accent-soft-hover);
+      }
+
+      .sidebar-footer {
+        padding: 16px;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .account-row {
+        padding: 0 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .account-name {
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .main-col {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topbar {
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 16px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .topbar-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-sub {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+      }
+
+      .header-clock {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+
+      .main-viewport {
+        flex: 1;
+        padding: 28px 32px;
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .mobile-only {
+        display: none;
+      }
+
+      @media (max-width: 1023px) {
+        .sidebar {
+          position: fixed;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          transform: translateX(-100%);
+          transition: transform 0.2s ease;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .mobile-only {
+          display: inline-flex;
+        }
+        .topbar {
+          padding: 14px 16px;
+        }
+        .main-viewport {
+          padding: 20px 16px;
+        }
+      }
+
+      @media (max-width: 639px) {
+        .topbar-sub,
+        .header-clock {
+          display: none;
+        }
+      }
+
+      /* Surface Cards & Grids */
+      .card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 24px;
+      }
+
+      .section-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .grid-overview-top {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .grid-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      @media (max-width: 1279px) {
+        .grid-overview-top {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 960px) {
+        .grid-3,
+        .grid-gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 680px) {
+        .grid-3,
+        .grid-2,
+        .grid-gallery {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Clock & Calendar */
+      .clock-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #f1f5f9;
+        margin-bottom: 20px;
+      }
+
+      .clock-kicker {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .clock-digits {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        line-height: 1.1;
+      }
+
+      .clock-date {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: var(--text-secondary);
+        text-transform: capitalize;
+      }
+
+      .calendar-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .calendar-month-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+
+      .calendar-weekdays,
+      .calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .calendar-weekday {
+        text-align: center;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        padding: 6px 0;
+      }
+
+      .calendar-day-btn {
+        height: 38px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #334155;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.15s;
+      }
+
+      .calendar-day-btn:hover {
+        background: var(--bg-muted);
+      }
+
+      .calendar-day-btn.today {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent-border);
+        font-weight: 600;
+      }
+
+      .calendar-day-btn.selected {
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .calendar-dot {
+        width: 16px;
+        height: 2px;
+        border-radius: 99px;
+        margin-top: 2px;
+        background: var(--accent);
+      }
+
+      .calendar-day-btn.selected .calendar-dot {
+        background: #bfdbfe;
+      }
+
+      /* Segmented Controls */
+      .segmented {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: var(--bg-muted);
+        border-radius: 8px;
+        flex-wrap: wrap;
+      }
+
+      .seg-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 500;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .seg-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .seg-btn.active {
+        background: #fff;
+        color: var(--text-primary);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      }
+
+      /* Notes */
+      .note-item {
+        padding: 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+        background: #fff;
+      }
+
+      .note-item.pinned {
+        background: rgba(239, 246, 255, 0.45);
+        border-color: var(--accent-border);
+      }
+
+      .note-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .notes-scroll {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .notes-scroll.compact {
+        max-height: 340px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+
+      .empty-box {
+        padding: 40px 20px;
+        text-align: center;
+        border: 1px dashed var(--border-subtle);
+        border-radius: 8px;
+      }
+
+      /* Table */
+      .table-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .table-toolbar {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      table.tracker-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      .tracker-table th {
+        background: var(--bg-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 12px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+        white-space: nowrap;
+      }
+
+      .tracker-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 14px;
+      }
+
+      .tracker-table tr:hover td {
+        background: #fafbfc;
+      }
+
+      .cell-box {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .cell-input {
+        width: 100%;
+        min-width: 68px;
+        padding: 6px 8px;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        background: #fff;
+        color: var(--text-primary);
+      }
+
+      .cell-input:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.14);
+      }
+
+      .cell-input.mark-plus {
+        background: var(--success-soft);
+        border-color: var(--success-border);
+        color: var(--success);
+        font-weight: 600;
+      }
+
+      .cell-input.mark-minus {
+        background: var(--warning-soft);
+        border-color: var(--warning-border);
+        color: var(--warning);
+        font-weight: 600;
+      }
+
+      .cell-input.mark-absent {
+        background: var(--danger-soft);
+        border-color: #fecaca;
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .table-footer {
+        padding: 12px 20px;
+        background: var(--bg-subtle);
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      /* Dropzone & Gallery */
+      .dropzone {
+        background: var(--bg-surface);
+        border: 2px dashed var(--border-subtle);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        transition: border-color 0.15s, background-color 0.15s;
+      }
+
+      .dropzone.dragging {
+        border-color: var(--accent);
+        background: rgba(239, 246, 255, 0.45);
+      }
+
+      .gallery-card {
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .gallery-thumb {
+        aspect-ratio: 4 / 3;
+        background: var(--bg-muted);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .gallery-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .zoom-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 8px;
+        border-radius: 8px;
+        border: 0;
+        background: rgba(15, 23, 42, 0.78);
+        color: #fff;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+
+      .gallery-thumb:hover .zoom-btn,
+      .zoom-btn:focus {
+        opacity: 1;
+      }
+
+      /* Lightbox Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(2, 6, 23, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .modal-box {
+        background: #fff;
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        max-width: 900px;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .modal-header {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .modal-body {
+        background: var(--bg-muted);
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-height: 75vh;
+      }
+
+      .modal-body img {
+        max-height: 68vh;
+        max-width: 100%;
+        object-fit: contain;
+        border-radius: 6px;
+      }
+    </style>
   </head>
-  <body class="bg-[#F6F7F9] text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // Storage keys (compatible with prior versions)
+        var AUTH_KEY = 'burak_teacher_auth_v1';
+        var NOTES_KEY = 'burak_teacher_notes_v1';
+        var STUDENTS_KEY = 'burak_teacher_students_v1';
+        var LINKS_KEY = 'burak_teacher_links_v1';
+        var GAMES_KEY = 'burak_teacher_games_v1';
+        var CSV_PATH = './assets/aistudio/__renci_Takip_94d31a30';
+
+        var DB_NAME = 'burak_teacher_archive_db';
+        var DB_VERSION = 1;
+        var STORE_NAME = 'images';
+
+        var NOTE_CATEGORIES = ['Ders Notu', 'Toplantı', 'Ödev', 'Hatırlatma'];
+        var ARCHIVE_CATEGORIES = ['Yapay Zeka', 'Ders Materyali', 'Etkinlik', 'Diğer'];
+        var WEEKDAYS_TR = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+        var DEFAULT_STUDENTS = {
+          columns: ['1', '2', '3', '4', '5'],
+          rows: [
+            { id: 'stu-1', name: 'AHMET', cells: {} },
+            { id: 'stu-2', name: 'MEHMET', cells: {} },
+            { id: 'stu-3', name: 'ALİ', cells: {} },
+            { id: 'stu-4', name: 'AYSE', cells: {} },
+          ],
+        };
+
+        var DEFAULT_GAMES = [
+          {
+            id: 'game-programlama-temelleri',
+            title: 'Programlama Temelleri Eğitim Oyunu',
+            url: 'https://canvawebsitesi.my.canva.site/programlama-temelleri-e-itim-oyunu',
+            subject: 'Programlama Temelleri',
+            description:
+              'Canva üzerinde hazırlanmış etkileşimli Programlama Temelleri eğitim oyunu.',
+            addedAt: 1765116000000,
+            isDefault: true,
+          },
+        ];
+
+        // Helpers
+        function esc(str) {
+          return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function formatDateKey(d) {
+          var y = d.getFullYear();
+          var m = String(d.getMonth() + 1).padStart(2, '0');
+          var day = String(d.getDate()).padStart(2, '0');
+          return y + '-' + m + '-' + day;
+        }
+
+        function formatDisplayDate(dateStr) {
+          if (!dateStr) return '';
+          var parts = dateStr.split('-');
+          var y = Number(parts[0]);
+          var m = Number(parts[1]);
+          var d = Number(parts[2]);
+          if (!y || !m || !d) return dateStr;
+          return new Date(y, m - 1, d).toLocaleDateString('tr-TR', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          });
+        }
+
+        function normalizeUrl(input) {
+          var trimmed = String(input || '').trim();
+          if (!trimmed) return '';
+          if (/^https?:\/\//i.test(trimmed)) return trimmed;
+          return 'https://' + trimmed;
+        }
+
+        function formatBytes(bytes) {
+          if (bytes < 1024) return bytes + ' B';
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+          return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function safeJsonLoad(key, fallback) {
+          try {
+            var raw = localStorage.getItem(key);
+            if (!raw) return fallback;
+            var parsed = JSON.parse(raw);
+            return parsed == null ? fallback : parsed;
+          } catch (e) {
+            return fallback;
+          }
+        }
+
+        function safeJsonSave(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        }
+
+        function parseStudentCsv(csvText) {
+          var lines = String(csvText || '')
+            .replace(/\uFEFF/g, '')
+            .split(/\r?\n/)
+            .map(function (l) {
+              return l.trim();
+            })
+            .filter(function (l) {
+              return l.length > 0;
+            });
+          if (lines.length === 0) return JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+          var headerParts = lines[0].split(',').map(function (c) {
+            return c.trim();
+          });
+          var cols = headerParts.slice(1).filter(function (c) {
+            return c.length > 0;
+          });
+          if (cols.length === 0) cols = DEFAULT_STUDENTS.columns.slice();
+          var rows = [];
+          for (var i = 1; i < lines.length; i++) {
+            var parts = lines[i].split(',').map(function (c) {
+              return c.trim();
+            });
+            var name = parts[0];
+            if (!name) continue;
+            var cells = {};
+            for (var c = 0; c < cols.length; c++) {
+              if (parts[c + 1]) cells[cols[c]] = parts[c + 1];
+            }
+            rows.push({
+              id: 'stu-' + i + '-' + name.toLowerCase(),
+              name: name,
+              cells: cells,
+            });
+          }
+          return rows.length > 0
+            ? { columns: cols, rows: rows }
+            : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+        }
+
+        // IndexedDB helpers for Archive images
+        function openArchiveDb() {
+          return new Promise(function (resolve, reject) {
+            if (typeof indexedDB === 'undefined') {
+              reject(new Error('IndexedDB yok'));
+              return;
+            }
+            var req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = function () {
+              resolve(req.result);
+            };
+            req.onerror = function () {
+              reject(req.error);
+            };
+          });
+        }
+
+        function loadArchiveImages() {
+          return openArchiveDb()
+            .then(function (db) {
+              return new Promise(function (resolve, reject) {
+                var tx = db.transaction(STORE_NAME, 'readonly');
+                var req = tx.objectStore(STORE_NAME).getAll();
+                req.onsuccess = function () {
+                  var list = req.result || [];
+                  list.sort(function (a, b) {
+                    return b.addedAt - a.addedAt;
+                  });
+                  resolve(list);
+                };
+                req.onerror = function () {
+                  reject(req.error);
+                };
+              });
+            })
+            .catch(function () {
+              return [];
+            });
+        }
+
+        function saveArchiveImage(img) {
+          return openArchiveDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction(STORE_NAME, 'readwrite');
+              var req = tx.objectStore(STORE_NAME).put(img);
+              req.onsuccess = function () {
+                resolve();
+              };
+              req.onerror = function () {
+                reject(req.error);
+              };
+            });
+          });
+        }
+
+        function deleteArchiveImage(id) {
+          return openArchiveDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction(STORE_NAME, 'readwrite');
+              var req = tx.objectStore(STORE_NAME).delete(id);
+              req.onsuccess = function () {
+                resolve();
+              };
+              req.onerror = function () {
+                reject(req.error);
+              };
+            });
+          });
+        }
+
+        // Inline SVG Icons (clean 24x24 Lucide-style)
+        var ICONS = {
+          book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+          user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+          lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+          eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+          eyeOff:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>',
+          dashboard:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>',
+          users:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+          archive:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+          gamepad:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>',
+          calendar:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+          clock:
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+          external:
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>',
+          logout:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>',
+          menu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
+          x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+          plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+          arrowRight:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+          chevLeft:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+          chevRight:
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+          pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>',
+          edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+          trash:
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+          search:
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+          download:
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+          link: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+          check:
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+          copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+          reset:
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+          imagePlus:
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><line x1="16" x2="22" y1="5" y2="5"/><line x1="19" x2="19" y1="2" y2="8"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+          maximize:
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>',
+        };
+
+        // App State
+        function loadInitialGames() {
+          var saved = safeJsonLoad(GAMES_KEY, null);
+          if (!Array.isArray(saved)) return DEFAULT_GAMES.slice();
+          var ids = {};
+          for (var i = 0; i < saved.length; i++) ids[saved[i].id] = true;
+          var merged = saved.slice();
+          for (var j = 0; j < DEFAULT_GAMES.length; j++) {
+            if (!ids[DEFAULT_GAMES[j].id]) merged.unshift(DEFAULT_GAMES[j]);
+          }
+          return merged;
+        }
+
+        function loadInitialStudents() {
+          var saved = safeJsonLoad(STUDENTS_KEY, null);
+          if (saved && Array.isArray(saved.columns) && Array.isArray(saved.rows)) {
+            return saved;
+          }
+          return JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+        }
+
+        function loadInitialLinks() {
+          var saved = safeJsonLoad(LINKS_KEY, {});
+          return {
+            studentTrackerUrl:
+              typeof saved.studentTrackerUrl === 'string' ? saved.studentTrackerUrl : '',
+            archiveFolderUrl:
+              typeof saved.archiveFolderUrl === 'string' ? saved.archiveFolderUrl : '',
+          };
+        }
+
+        var state = {
+          authenticated: (function () {
+            try {
+              return localStorage.getItem(AUTH_KEY) === 'authenticated';
+            } catch (e) {
+              return false;
+            }
+          })(),
+          loginError: '',
+          showPassword: false,
+          section: 'overview',
+          mobileMenuOpen: false,
+          selectedDate: formatDateKey(new Date()),
+          viewMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+          notes: safeJsonLoad(NOTES_KEY, []),
+          noteTitleDraft: '',
+          noteContentDraft: '',
+          noteCategoryDraft: 'Ders Notu',
+          noteFilterCategory: 'Tümü',
+          noteFilterByDate: false,
+          noteSearch: '',
+          editingNoteId: null,
+          students: loadInitialStudents(),
+          studentSearch: '',
+          editingStudentLink: false,
+          studentLinkSaved: false,
+          links: loadInitialLinks(),
+          archiveImages: [],
+          archiveFilterCategory: 'Tümü',
+          archiveUploadCategory: 'Yapay Zeka',
+          archiveSearch: '',
+          editingArchiveLink: false,
+          archiveLinkSaved: false,
+          lightboxImageId: null,
+          games: loadInitialGames(),
+          gameSearch: '',
+          showAddGameForm: false,
+          copiedGameId: null,
+        };
+
+        state.editingStudentLink = !state.links.studentTrackerUrl;
+        state.editingArchiveLink = !state.links.archiveFolderUrl;
+
+        var appEl = document.getElementById('app');
+
+        function initAfterAuth() {
+          if (!localStorage.getItem(STUDENTS_KEY)) {
+            fetch(CSV_PATH)
+              .then(function (r) {
+                return r.ok ? r.text() : '';
+              })
+              .then(function (txt) {
+                if (txt) {
+                  state.students = parseStudentCsv(txt);
+                  safeJsonSave(STUDENTS_KEY, state.students);
+                  render();
+                }
+              })
+              .catch(function () {});
+          }
+          loadArchiveImages().then(function (imgs) {
+            state.archiveImages = imgs;
+            render();
+          });
+        }
+
+        // Live clock updater (updates DOM spans without re-rendering inputs!)
+        window.setInterval(function () {
+          var now = new Date();
+          var timeFull = now.toLocaleTimeString('tr-TR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          });
+          var timeShort = now.toLocaleTimeString('tr-TR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          });
+          var dateText = now.toLocaleDateString('tr-TR', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            weekday: 'long',
+          });
+          var elFull = document.getElementById('live-clock-digits');
+          var elDate = document.getElementById('live-clock-date');
+          var elHeader = document.getElementById('header-clock');
+          if (elFull) elFull.textContent = timeFull;
+          if (elDate) elDate.textContent = dateText;
+          if (elHeader) elHeader.textContent = timeShort;
+        }, 1000);
+
+        function renderLogin() {
+          appEl.innerHTML =
+            '<div class="login-wrapper">' +
+            '  <div class="login-card">' +
+            '    <div class="brand-row">' +
+            '      <div class="brand-icon">' +
+            ICONS.book +
+            '</div>' +
+            '      <div>' +
+            '        <h1 class="login-title">Öğretmen Çalışma Paneli</h1>' +
+            '        <p class="login-subtitle">Kişisel sınıf ve arşiv yönetimi</p>' +
+            '      </div>' +
+            '    </div>' +
+            '    <form id="login-form" class="form-stack" novalidate>' +
+            '      <div>' +
+            '        <label for="login-username" class="field-label">Kullanıcı Adı</label>' +
+            '        <div class="input-wrap">' +
+            '          <span class="input-icon-left">' +
+            ICONS.user +
+            '</span>' +
+            '          <input id="login-username" type="text" autocomplete="username" placeholder="Kullanıcı adınızı girin" class="input-control has-left" required />' +
+            '        </div>' +
+            '      </div>' +
+            '      <div>' +
+            '        <label for="login-password" class="field-label">Şifre</label>' +
+            '        <div class="input-wrap">' +
+            '          <span class="input-icon-left">' +
+            ICONS.lock +
+            '</span>' +
+            '          <input id="login-password" type="' +
+            (state.showPassword ? 'text' : 'password') +
+            '" autocomplete="current-password" placeholder="Şifrenizi girin" class="input-control has-left has-right" required />' +
+            '          <button type="button" id="toggle-pw-btn" class="input-btn-right" aria-label="Şifreyi göster/gizle">' +
+            (state.showPassword ? ICONS.eyeOff : ICONS.eye) +
+            '</button>' +
+            '        </div>' +
+            '      </div>' +
+            (state.loginError
+              ? '<div role="alert" class="alert-error">' + esc(state.loginError) + '</div>'
+              : '') +
+            '      <button type="submit" class="btn btn-primary" style="width:100%;padding:11px 16px;">Giriş Yap</button>' +
+            '    </form>' +
+            '  </div>' +
+            '</div>';
+
+          var form = document.getElementById('login-form');
+          var userInp = document.getElementById('login-username');
+          var passInp = document.getElementById('login-password');
+          var toggleBtn = document.getElementById('toggle-pw-btn');
+
+          toggleBtn.addEventListener('click', function () {
+            var uVal = userInp.value;
+            var pVal = passInp.value;
+            state.showPassword = !state.showPassword;
+            renderLogin();
+            document.getElementById('login-username').value = uVal;
+            document.getElementById('login-password').value = pVal;
+          });
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var u = userInp.value.trim().toLocaleLowerCase('tr-TR');
+            var p = passInp.value;
+            if (u === 'burak' && p === '12345') {
+              state.loginError = '';
+              state.authenticated = true;
+              try {
+                localStorage.setItem(AUTH_KEY, 'authenticated');
+              } catch (err) {}
+              initAfterAuth();
+              render();
+            } else {
+              state.loginError = 'Kullanıcı adı veya şifre hatalı. Lütfen tekrar deneyin.';
+              var uVal = userInp.value;
+              var pVal = passInp.value;
+              renderLogin();
+              document.getElementById('login-username').value = uVal;
+              document.getElementById('login-password').value = pVal;
+            }
+          });
+        }
+
+        function renderClockCalendarHtml(compact) {
+          var now = new Date();
+          var todayKey = formatDateKey(now);
+          var timeFull = now.toLocaleTimeString('tr-TR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          });
+          var dateFull = now.toLocaleDateString('tr-TR', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            weekday: 'long',
+          });
+          var monthTitle = state.viewMonth.toLocaleDateString('tr-TR', {
+            month: 'long',
+            year: 'numeric',
+          });
+
+          var noteCounts = {};
+          for (var i = 0; i < state.notes.length; i++) {
+            var nd = state.notes[i].date;
+            if (nd) noteCounts[nd] = (noteCounts[nd] || 0) + 1;
+          }
+
+          var y = state.viewMonth.getFullYear();
+          var m = state.viewMonth.getMonth();
+          var firstDay = new Date(y, m, 1);
+          var lastDay = new Date(y, m + 1, 0);
+          var startOffset = (firstDay.getDay() + 6) % 7;
+          var totalDays = lastDay.getDate();
+
+          var cellsHtml = '';
+          for (var e = 0; e < startOffset; e++) {
+            cellsHtml += '<div></div>';
+          }
+          for (var day = 1; day <= totalDays; day++) {
+            var key = formatDateKey(new Date(y, m, day));
+            var isSel = key === state.selectedDate;
+            var isToday = key === todayKey;
+            var cls = 'calendar-day-btn' + (isSel ? ' selected' : isToday ? ' today' : '');
+            var count = noteCounts[key] || 0;
+            cellsHtml +=
+              '<button type="button" class="' +
+              cls +
+              '" data-cal-date="' +
+              key +
+              '" style="' +
+              (compact ? 'height:36px;' : 'height:40px;') +
+              '">' +
+              '<span>' +
+              day +
+              '</span>' +
+              (count > 0 ? '<span class="calendar-dot"></span>' : '') +
+              '</button>';
+          }
+
+          var weekdaysHtml = WEEKDAYS_TR.map(function (w) {
+            return '<div class="calendar-weekday">' + w + '</div>';
+          }).join('');
+
+          return (
+            '<div class="card">' +
+            '  <div class="clock-header">' +
+            '    <div>' +
+            '      <div class="clock-kicker">' +
+            ICONS.clock +
+            '<span>Canlı Saat ve Tarih</span></div>' +
+            '      <div id="live-clock-digits" class="clock-digits">' +
+            timeFull +
+            '</div>' +
+            '      <p id="live-clock-date" class="clock-date">' +
+            esc(dateFull) +
+            '</p>' +
+            '    </div>' +
+            '    <button type="button" id="cal-today-btn" class="btn btn-sm btn-blue-soft">Bugüne Dön</button>' +
+            '  </div>' +
+            '  <div>' +
+            '    <div class="calendar-nav">' +
+            '      <div style="display:flex;align-items:center;gap:8px;">' +
+            '        <span style="color:#64748b;display:flex;">' +
+            ICONS.calendar +
+            '</span>' +
+            '        <h3 class="calendar-month-title">' +
+            esc(monthTitle) +
+            '</h3>' +
+            '      </div>' +
+            '      <div style="display:flex;gap:4px;">' +
+            '        <button type="button" id="cal-prev-btn" class="icon-btn" aria-label="Önceki ay">' +
+            ICONS.chevLeft +
+            '</button>' +
+            '        <button type="button" id="cal-next-btn" class="icon-btn" aria-label="Sonraki ay">' +
+            ICONS.chevRight +
+            '</button>' +
+            '      </div>' +
+            '    </div>' +
+            '    <div class="calendar-weekdays">' +
+            weekdaysHtml +
+            '</div>' +
+            '    <div class="calendar-days">' +
+            cellsHtml +
+            '</div>' +
+            '  </div>' +
+            '</div>'
+          );
+        }
+
+        function renderNotesHtml(compact) {
+          var q = state.noteSearch.trim().toLowerCase();
+          var list = state.notes
+            .filter(function (n) {
+              if (state.noteFilterCategory !== 'Tümü' && n.category !== state.noteFilterCategory)
+                return false;
+              if (state.noteFilterByDate && n.date !== state.selectedDate) return false;
+              if (q) {
+                return (
+                  n.title.toLowerCase().indexOf(q) !== -1 ||
+                  n.content.toLowerCase().indexOf(q) !== -1 ||
+                  n.category.toLowerCase().indexOf(q) !== -1
+                );
+              }
+              return true;
+            })
+            .sort(function (a, b) {
+              if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+              return b.updatedAt - a.updatedAt;
+            });
+
+          var catButtons = NOTE_CATEGORIES.map(function (c) {
+            return (
+              '<button type="button" class="seg-btn' +
+              (state.noteCategoryDraft === c ? ' active' : '') +
+              '" data-note-cat="' +
+              esc(c) +
+              '">' +
+              esc(c) +
+              '</button>'
+            );
+          }).join('');
+
+          var filterTabs = ['Tümü']
+            .concat(NOTE_CATEGORIES)
+            .map(function (c) {
+              return (
+                '<button type="button" class="seg-btn' +
+                (state.noteFilterCategory === c ? ' active' : '') +
+                '" data-note-filter="' +
+                esc(c) +
+                '">' +
+                esc(c) +
+                '</button>'
+              );
+            })
+            .join('');
+
+          var listHtml = '';
+          if (list.length === 0) {
+            listHtml =
+              '<div class="empty-box">' +
+              '  <p style="margin:0;font-size:14px;font-weight:500;color:#334155;">Henüz gösterilecek not yok</p>' +
+              '  <p style="margin:4px 0 0;font-size:12px;color:#64748b;">Yukarıdaki alandan yeni bir ders notu veya hatırlatma ekleyebilirsiniz.</p>' +
+              '</div>';
+          } else {
+            listHtml = list
+              .map(function (n) {
+                if (state.editingNoteId === n.id) {
+                  var opts = NOTE_CATEGORIES.map(function (c) {
+                    return (
+                      '<option value="' +
+                      esc(c) +
+                      '"' +
+                      (n.category === c ? ' selected' : '') +
+                      '>' +
+                      esc(c) +
+                      '</option>'
+                    );
+                  }).join('');
+                  return (
+                    '<div class="note-item">' +
+                    '  <div style="display:flex;flex-direction:column;gap:10px;">' +
+                    '    <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">' +
+                    '      <input id="edit-note-title" type="text" class="input-control" value="' +
+                    esc(n.title) +
+                    '" />' +
+                    '      <input id="edit-note-date" type="date" class="input-control font-mono" value="' +
+                    esc(n.date) +
+                    '" />' +
+                    '    </div>' +
+                    '    <textarea id="edit-note-content" rows="3" class="input-control">' +
+                    esc(n.content) +
+                    '</textarea>' +
+                    '    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                    '      <select id="edit-note-cat" class="input-control" style="width:auto;padding:6px 10px;font-size:12px;">' +
+                    opts +
+                    '</select>' +
+                    '      <div style="display:flex;gap:8px;">' +
+                    '        <button type="button" class="btn btn-sm btn-soft" data-cancel-edit-note="1">İptal</button>' +
+                    '        <button type="button" class="btn btn-sm btn-primary" data-save-edit-note="' +
+                    esc(n.id) +
+                    '">Kaydet</button>' +
+                    '      </div>' +
+                    '    </div>' +
+                    '  </div>' +
+                    '</div>'
+                  );
+                }
+
+                return (
+                  '<div class="note-item' +
+                  (n.pinned ? ' pinned' : '') +
+                  '">' +
+                  '  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+                  '    <div style="min-width:0;">' +
+                  '      <h3 style="margin:0;font-size:14px;font-weight:600;color:#0f172a;">' +
+                  esc(n.title) +
+                  '</h3>' +
+                  '      <div class="note-meta">' +
+                  '        <span style="font-weight:500;color:#334155;">' +
+                  esc(n.category) +
+                  '</span>' +
+                  '        <span aria-hidden="true">·</span>' +
+                  '        <span class="font-mono tabular-nums">' +
+                  esc(formatDisplayDate(n.date)) +
+                  '</span>' +
+                  (n.pinned
+                    ? '<span aria-hidden="true">·</span><span style="color:#1e3a8a;font-weight:500;">Sabitlendi</span>'
+                    : '') +
+                  '      </div>' +
+                  '    </div>' +
+                  '    <div style="display:flex;gap:4px;flex-shrink:0;">' +
+                  '      <button type="button" class="icon-btn' +
+                  (n.pinned ? ' active' : '') +
+                  '" data-pin-note="' +
+                  esc(n.id) +
+                  '" title="Sabitle">' +
+                  ICONS.pin +
+                  '</button>' +
+                  '      <button type="button" class="icon-btn" data-edit-note="' +
+                  esc(n.id) +
+                  '" title="Düzenle">' +
+                  ICONS.edit +
+                  '</button>' +
+                  '      <button type="button" class="icon-btn danger" data-del-note="' +
+                  esc(n.id) +
+                  '" title="Sil">' +
+                  ICONS.trash +
+                  '</button>' +
+                  '    </div>' +
+                  '  </div>' +
+                  (n.content
+                    ? '<p style="margin:8px 0 0;font-size:14px;color:#334155;white-space:pre-wrap;line-height:1.55;">' +
+                      esc(n.content) +
+                      '</p>'
+                    : '') +
+                  '</div>'
+                );
+              })
+              .join('');
+          }
+
+          return (
+            '<div class="card" style="display:flex;flex-direction:column;gap:20px;">' +
+            '  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
+            '    <div>' +
+            '      <h2 style="margin:0;font-size:18px;font-weight:600;">Ders ve Çalışma Notları</h2>' +
+            '      <p style="margin:2px 0 0;font-size:13px;color:#64748b;">Takvim günlerine bağlı notlar oluşturun ve sabitleyin.</p>' +
+            '    </div>' +
+            '    <button type="button" id="note-date-filter-btn" class="btn btn-sm ' +
+            (state.noteFilterByDate ? 'btn-primary' : 'btn-outline') +
+            '">' +
+            ICONS.calendar +
+            '<span>' +
+            (state.noteFilterByDate
+              ? 'Seçili Gün: ' + esc(formatDisplayDate(state.selectedDate))
+              : 'Tüm Günler') +
+            '</span></button>' +
+            '  </div>' +
+            '  <form id="add-note-form" style="display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:1px solid #f1f5f9;">' +
+            '    <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;">' +
+            '      <input id="note-title-input" type="text" class="input-control input-subtle" value="' +
+            esc(state.noteTitleDraft) +
+            '" placeholder="Not başlığı (örn. 6-A Matematik Hazırlığı)" />' +
+            '      <input id="note-date-input" type="date" class="input-control input-subtle font-mono tabular-nums" value="' +
+            esc(state.selectedDate) +
+            '" />' +
+            '    </div>' +
+            '    <textarea id="note-content-input" rows="' +
+            (compact ? '2' : '3') +
+            '" class="input-control input-subtle" placeholder="Notunuzu buraya yazın...">' +
+            esc(state.noteContentDraft) +
+            '</textarea>' +
+            '    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">' +
+            '      <div class="segmented">' +
+            catButtons +
+            '</div>' +
+            '      <button type="submit" class="btn btn-primary">' +
+            ICONS.plus +
+            '<span>Not Ekle</span></button>' +
+            '    </div>' +
+            '  </form>' +
+            '  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">' +
+            '    <div class="input-wrap" style="flex:1;min-width:180px;">' +
+            '      <span class="input-icon-left">' +
+            ICONS.search +
+            '</span>' +
+            '      <input id="note-search-input" type="text" class="input-control has-left" style="padding-top:7px;padding-bottom:7px;" value="' +
+            esc(state.noteSearch) +
+            '" placeholder="Notlarda ara..." />' +
+            '    </div>' +
+            '    <div class="segmented">' +
+            filterTabs +
+            '</div>' +
+            '  </div>' +
+            '  <div class="notes-scroll' +
+            (compact ? ' compact' : '') +
+            '">' +
+            listHtml +
+            '</div>' +
+            '</div>'
+          );
+        }
+
+        function renderStudentsHtml() {
+          var extUrl = normalizeUrl(state.links.studentTrackerUrl);
+          var q = state.studentSearch.trim().toLowerCase();
+          var rows = state.students.rows.filter(function (r) {
+            return !q || r.name.toLowerCase().indexOf(q) !== -1;
+          });
+
+          var thCols = state.students.columns
+            .map(function (c) {
+              return (
+                '<th style="text-align:center;font-family:var(--font-mono);">' +
+                esc(c) +
+                '</th>'
+              );
+            })
+            .join('');
+
+          var tbody = '';
+          if (rows.length === 0) {
+            tbody =
+              '<tr><td colspan="' +
+              (state.students.columns.length + 4) +
+              '" style="padding:40px;text-align:center;color:#64748b;">Arama kriterine uygun öğrenci bulunamadı.</td></tr>';
+          } else {
+            tbody = rows
+              .map(function (row, idx) {
+                var filled = 0;
+                var cells = state.students.columns
+                  .map(function (col) {
+                    var val = row.cells[col] || '';
+                    if (val.trim()) filled++;
+                    var cls = 'cell-input';
+                    if (val === '+') cls += ' mark-plus';
+                    else if (val === '-') cls += ' mark-minus';
+                    else if (val.toUpperCase() === 'G') cls += ' mark-absent';
+                    return (
+                      '<td>' +
+                      '  <div class="cell-box">' +
+                      '    <input type="text" class="' +
+                      cls +
+                      '" value="' +
+                      esc(val) +
+                      '" placeholder="—" data-cell-row="' +
+                      esc(row.id) +
+                      '" data-cell-col="' +
+                      esc(col) +
+                      '" />' +
+                      '    <button type="button" class="icon-btn" data-cycle-row="' +
+                      esc(row.id) +
+                      '" data-cycle-col="' +
+                      esc(col) +
+                      '" title="Hızlı işaretle (+ / - / G / Temizle)">•</button>' +
+                      '  </div>' +
+                      '</td>'
+                    );
+                  })
+                  .join('');
+                return (
+                  '<tr>' +
+                  '  <td class="font-mono tabular-nums" style="padding-left:20px;color:#94a3b8;font-size:12px;">' +
+                  (idx + 1) +
+                  '</td>' +
+                  '  <td style="font-weight:500;white-space:nowrap;">' +
+                  esc(row.name) +
+                  '</td>' +
+                  cells +
+                  '  <td class="font-mono tabular-nums" style="text-align:right;font-size:12px;color:#475569;">' +
+                  filled +
+                  '/' +
+                  state.students.columns.length +
+                  '</td>' +
+                  '  <td style="padding-right:16px;text-align:right;"><button type="button" class="icon-btn danger" data-del-stu="' +
+                  esc(row.id) +
+                  '" title="Öğrenciyi sil">' +
+                  ICONS.trash +
+                  '</button></td>' +
+                  '</tr>'
+                );
+              })
+              .join('');
+          }
+
+          return (
+            '<div class="section-stack">' +
+            '  <div class="card">' +
+            '    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">' +
+            '      <div>' +
+            '        <h2 style="margin:0;font-size:18px;font-weight:600;">Öğrenci Takip Çizelgesi</h2>' +
+            '        <p style="margin:4px 0 0;font-size:13px;color:#64748b;">Gönderdiğiniz Öğrenci Takip tablosu yüklendi. Hücrelere doğrudan not yazabilir veya hızlı işaret butonlarını kullanabilirsiniz.</p>' +
+            '      </div>' +
+            '      <div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            (extUrl
+              ? '<a href="' +
+                esc(extUrl) +
+                '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">' +
+                ICONS.external +
+                '<span>Takip Linkini Aç</span></a>'
+              : '') +
+            '        <a href="' +
+            CSV_PATH +
+            '" download="Ogrenci_Takip.csv" class="btn btn-outline">' +
+            ICONS.download +
+            '<span>Orijinal Dosya</span></a>' +
+            '        <button type="button" id="export-csv-btn" class="btn btn-outline">' +
+            ICONS.download +
+            '<span>Güncel CSV İndir</span></button>' +
+            '        <button type="button" id="toggle-stu-link-btn" class="btn btn-soft">' +
+            ICONS.link +
+            '<span>' +
+            (extUrl ? 'Linki Düzenle' : 'Harici Link Ekle') +
+            '</span></button>' +
+            '      </div>' +
+            '    </div>' +
+            (state.editingStudentLink
+              ? '<form id="stu-link-form" style="margin-top:18px;padding-top:18px;border-top:1px solid #f1f5f9;display:flex;flex-wrap:wrap;gap:10px;">' +
+                '  <input id="stu-link-input" type="url" class="input-control input-subtle" style="flex:1;min-width:240px;" value="' +
+                esc(state.links.studentTrackerUrl) +
+                '" placeholder="Google E-Tablolar veya Drive bağlantınızı buraya yapıştırın (https://...)" />' +
+                '  <button type="submit" class="btn btn-primary">' +
+                ICONS.check +
+                '<span>Bağlantıyı Kaydet</span></button>' +
+                '</form>'
+              : '') +
+            (state.studentLinkSaved
+              ? '<p style="margin:10px 0 0;font-size:12px;color:#15803d;font-weight:500;">Takip bağlantısı kaydedildi. Artık sol menüden tek tıkla açabilirsiniz.</p>'
+              : '') +
+            '  </div>' +
+            '  <div class="table-card">' +
+            '    <div class="table-toolbar">' +
+            '      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">' +
+            '        <div class="input-wrap" style="width:240px;">' +
+            '          <span class="input-icon-left">' +
+            ICONS.search +
+            '</span>' +
+            '          <input id="stu-search-input" type="text" class="input-control input-subtle has-left" value="' +
+            esc(state.studentSearch) +
+            '" placeholder="Öğrenci ara..." />' +
+            '        </div>' +
+            '        <span class="font-mono tabular-nums" style="font-size:12px;color:#64748b;">' +
+            rows.length +
+            ' öğrenci · ' +
+            state.students.columns.length +
+            ' sütun</span>' +
+            '      </div>' +
+            '      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
+            '        <form id="add-stu-form" style="display:flex;gap:6px;">' +
+            '          <input id="new-stu-input" type="text" class="input-control input-subtle" style="width:160px;padding:7px 10px;" placeholder="Yeni öğrenci adı" />' +
+            '          <button type="submit" class="btn btn-sm btn-dark">Öğrenci Ekle</button>' +
+            '        </form>' +
+            '        <form id="add-col-form" style="display:flex;gap:6px;">' +
+            '          <input id="new-col-input" type="text" class="input-control input-subtle" style="width:110px;padding:7px 10px;" placeholder="Sütun (' +
+            (state.students.columns.length + 1) +
+            ')" />' +
+            '          <button type="submit" class="btn btn-sm btn-outline">' +
+            ICONS.plus +
+            '<span>Sütun</span></button>' +
+            '        </form>' +
+            '        <button type="button" id="reset-csv-btn" class="btn btn-sm btn-soft">' +
+            ICONS.reset +
+            '<span>Dosyadan Yenile</span></button>' +
+            '      </div>' +
+            '    </div>' +
+            '    <div class="table-scroll">' +
+            '      <table class="tracker-table">' +
+            '        <thead><tr>' +
+            '          <th class="font-mono" style="padding-left:20px;width:44px;">#</th>' +
+            '          <th style="min-width:170px;">AD SOYAD</th>' +
+            thCols +
+            '          <th style="text-align:right;">Dolu</th>' +
+            '          <th style="width:44px;"></th>' +
+            '        </tr></thead>' +
+            '        <tbody>' +
+            tbody +
+            '</tbody>' +
+            '      </table>' +
+            '    </div>' +
+            '    <div class="table-footer">' +
+            '      <span>Hızlı işaret rehberi:</span>' +
+            '      <span class="font-mono" style="color:#15803d;font-weight:600;">+ Tamam / Katıldı</span>' +
+            '      <span aria-hidden="true">·</span>' +
+            '      <span class="font-mono" style="color:#b45309;font-weight:600;">- Eksik</span>' +
+            '      <span aria-hidden="true">·</span>' +
+            '      <span class="font-mono" style="color:#dc2626;font-weight:600;">G Gelmedi</span>' +
+            '      <span aria-hidden="true">·</span>' +
+            '      <span>veya doğrudan puan yazabilirsiniz.</span>' +
+            '    </div>' +
+            '  </div>' +
+            '</div>'
+          );
+        }
+
+        function renderArchiveHtml() {
+          var folderUrl = normalizeUrl(state.links.archiveFolderUrl);
+          var q = state.archiveSearch.trim().toLowerCase();
+          var imgs = state.archiveImages.filter(function (img) {
+            if (
+              state.archiveFilterCategory !== 'Tümü' &&
+              img.category !== state.archiveFilterCategory
+            )
+              return false;
+            if (q) {
+              return (
+                img.title.toLowerCase().indexOf(q) !== -1 ||
+                img.fileName.toLowerCase().indexOf(q) !== -1 ||
+                img.category.toLowerCase().indexOf(q) !== -1
+              );
+            }
+            return true;
+          });
+
+          var catOptions = ARCHIVE_CATEGORIES.map(function (c) {
+            return (
+              '<option value="' +
+              esc(c) +
+              '"' +
+              (state.archiveUploadCategory === c ? ' selected' : '') +
+              '>' +
+              esc(c) +
+              '</option>'
+            );
+          }).join('');
+
+          var filterTabs = ['Tümü']
+            .concat(ARCHIVE_CATEGORIES)
+            .map(function (c) {
+              return (
+                '<button type="button" class="seg-btn' +
+                (state.archiveFilterCategory === c ? ' active' : '') +
+                '" data-arch-filter="' +
+                esc(c) +
+                '">' +
+                esc(c) +
+                '</button>'
+              );
+            })
+            .join('');
+
+          var gridHtml = '';
+          if (imgs.length === 0) {
+            gridHtml =
+              '<div class="empty-box">' +
+              '  <p style="margin:0;font-size:14px;font-weight:500;color:#334155;">Arşivinizde henüz görsel yok</p>' +
+              '  <p style="margin:4px 0 0;font-size:12px;color:#64748b;">Oluşturduğunuz ders görsellerini yukarıdan yükleyebilir veya klasör linkinizi bağlayabilirsiniz.</p>' +
+              '</div>';
+          } else {
+            gridHtml =
+              '<div class="grid-gallery">' +
+              imgs
+                .map(function (img) {
+                  return (
+                    '<div class="gallery-card">' +
+                    '  <div class="gallery-thumb">' +
+                    '    <img src="' +
+                    img.dataUrl +
+                    '" alt="' +
+                    esc(img.title) +
+                    '" referrerpolicy="no-referrer" />' +
+                    '    <button type="button" class="zoom-btn" data-zoom-img="' +
+                    esc(img.id) +
+                    '" aria-label="Büyüt">' +
+                    ICONS.maximize +
+                    '</button>' +
+                    '  </div>' +
+                    '  <div style="padding:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">' +
+                    '    <div style="min-width:0;">' +
+                    '      <h3 style="margin:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+                    esc(img.title) +
+                    '</h3>' +
+                    '      <div class="note-meta"><span>' +
+                    esc(img.category) +
+                    '</span><span>·</span><span class="font-mono tabular-nums">' +
+                    formatBytes(img.sizeBytes) +
+                    '</span></div>' +
+                    '    </div>' +
+                    '    <div style="display:flex;gap:4px;flex-shrink:0;">' +
+                    '      <a href="' +
+                    img.dataUrl +
+                    '" download="' +
+                    esc(img.fileName) +
+                    '" class="icon-btn" title="İndir">' +
+                    ICONS.download +
+                    '</a>' +
+                    '      <button type="button" class="icon-btn danger" data-del-img="' +
+                    esc(img.id) +
+                    '" title="Sil">' +
+                    ICONS.trash +
+                    '</button>' +
+                    '    </div>' +
+                    '  </div>' +
+                    '</div>'
+                  );
+                })
+                .join('') +
+              '</div>';
+          }
+
+          var lightboxImg = state.lightboxImageId
+            ? state.archiveImages.find(function (i) {
+                return i.id === state.lightboxImageId;
+              })
+            : null;
+
+          return (
+            '<div class="section-stack">' +
+            '  <div class="card">' +
+            '    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">' +
+            '      <div>' +
+            '        <h2 style="margin:0;font-size:18px;font-weight:600;">Arşivim — Yapay Zeka Paylaşımlarım</h2>' +
+            '        <p style="margin:4px 0 0;font-size:13px;color:#64748b;">Oluşturduğunuz görselleri burada arşivleyin veya harici klasör bağlantınızı bağlayıp tek tıkla açın.</p>' +
+            '      </div>' +
+            '      <div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            (folderUrl
+              ? '<a href="' +
+                esc(folderUrl) +
+                '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">' +
+                ICONS.external +
+                '<span>Arşiv Klasörünü Aç</span></a>'
+              : '') +
+            '        <button type="button" id="toggle-arch-link-btn" class="btn btn-soft">' +
+            ICONS.link +
+            '<span>' +
+            (folderUrl ? 'Klasör Linkini Düzenle' : 'Klasör Linki Bağla') +
+            '</span></button>' +
+            '        <button type="button" id="pick-img-btn-top" class="btn btn-dark">' +
+            ICONS.imagePlus +
+            '<span>Görsel Ekle</span></button>' +
+            '      </div>' +
+            '    </div>' +
+            (state.editingArchiveLink
+              ? '<form id="arch-link-form" style="margin-top:18px;padding-top:18px;border-top:1px solid #f1f5f9;display:flex;flex-wrap:wrap;gap:10px;">' +
+                '  <input id="arch-link-input" type="url" class="input-control input-subtle" style="flex:1;min-width:240px;" value="' +
+                esc(state.links.archiveFolderUrl) +
+                '" placeholder="Yapay Zeka Paylaşımlarım Drive / klasör bağlantısını yapıştırın (https://...)" />' +
+                '  <button type="submit" class="btn btn-primary">' +
+                ICONS.check +
+                '<span>Bağlantıyı Kaydet</span></button>' +
+                '</form>'
+              : '') +
+            (state.archiveLinkSaved
+              ? '<p style="margin:10px 0 0;font-size:12px;color:#15803d;font-weight:500;">Arşiv klasör bağlantısı kaydedildi.</p>'
+              : '') +
+            '  </div>' +
+            '  <div id="archive-dropzone" class="dropzone">' +
+            '    <div>' +
+            '      <p style="margin:0;font-size:14px;font-weight:500;">Görselleri buraya sürükleyip bırakın veya bilgisayarınızdan seçin</p>' +
+            '      <p style="margin:4px 0 0;font-size:12px;color:#64748b;">PNG, JPG, WEBP ve SVG görseller tarayıcı arşivinizde kalıcı olarak saklanır.</p>' +
+            '    </div>' +
+            '    <div style="display:flex;align-items:center;gap:10px;">' +
+            '      <select id="arch-upload-cat" class="input-control input-subtle" style="width:auto;padding:8px 10px;font-size:12px;">' +
+            catOptions +
+            '</select>' +
+            '      <button type="button" id="pick-img-btn" class="btn btn-sm btn-outline">Dosya Seç</button>' +
+            '      <input id="arch-file-input" type="file" accept="image/*" multiple class="hidden" />' +
+            '    </div>' +
+            '  </div>' +
+            '  <div class="card" style="display:flex;flex-direction:column;gap:20px;">' +
+            '    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
+            '      <div class="input-wrap" style="width:260px;">' +
+            '        <span class="input-icon-left">' +
+            ICONS.search +
+            '</span>' +
+            '        <input id="arch-search-input" type="text" class="input-control input-subtle has-left" value="' +
+            esc(state.archiveSearch) +
+            '" placeholder="Arşivde görsel ara..." />' +
+            '      </div>' +
+            '      <div class="segmented">' +
+            filterTabs +
+            '</div>' +
+            '    </div>' +
+            gridHtml +
+            '  </div>' +
+            (lightboxImg
+              ? '<div id="lightbox-backdrop" class="modal-backdrop">' +
+                '  <div class="modal-box" id="lightbox-box">' +
+                '    <div class="modal-header">' +
+                '      <div><strong style="font-size:14px;">' +
+                esc(lightboxImg.title) +
+                '</strong><div style="font-size:12px;color:#64748b;">' +
+                esc(lightboxImg.category) +
+                ' · ' +
+                formatBytes(lightboxImg.sizeBytes) +
+                '</div></div>' +
+                '      <button type="button" id="close-lightbox-btn" class="icon-btn">' +
+                ICONS.x +
+                '</button>' +
+                '    </div>' +
+                '    <div class="modal-body"><img src="' +
+                lightboxImg.dataUrl +
+                '" alt="' +
+                esc(lightboxImg.title) +
+                '" referrerpolicy="no-referrer" /></div>' +
+                '  </div>' +
+                '</div>'
+              : '') +
+            '</div>'
+          );
+        }
+
+        function renderGamesHtml() {
+          var q = state.gameSearch.trim().toLowerCase();
+          var list = state.games.filter(function (g) {
+            return (
+              !q ||
+              g.title.toLowerCase().indexOf(q) !== -1 ||
+              g.subject.toLowerCase().indexOf(q) !== -1 ||
+              (g.description || '').toLowerCase().indexOf(q) !== -1
+            );
+          });
+
+          var cardsHtml = '';
+          if (list.length === 0) {
+            cardsHtml =
+              '<div class="empty-box">' +
+              '  <p style="margin:0;font-size:14px;font-weight:500;color:#334155;">Eşleşen oyun bulunamadı</p>' +
+              '  <p style="margin:4px 0 0;font-size:12px;color:#64748b;">Arama terimini değiştirebilir veya yeni oyun ekleyebilirsiniz.</p>' +
+              '</div>';
+          } else {
+            cardsHtml =
+              '<div class="grid-2">' +
+              list
+                .map(function (g, idx) {
+                  var host = g.url;
+                  try {
+                    host = new URL(g.url).hostname;
+                  } catch (e) {}
+                  var isCopied = state.copiedGameId === g.id;
+                  return (
+                    '<div class="note-item" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:20px;">' +
+                    '  <div>' +
+                    '    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+                    '      <div style="display:flex;gap:12px;min-width:0;">' +
+                    '        <div style="width:40px;height:40px;border-radius:8px;background:#eff6ff;color:#1e3a8a;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+                    ICONS.gamepad +
+                    '</div>' +
+                    '        <div style="min-width:0;">' +
+                    '          <h3 style="margin:0;font-size:16px;font-weight:600;line-height:1.35;">' +
+                    esc(g.title) +
+                    '</h3>' +
+                    '          <div class="note-meta">' +
+                    '            <span class="font-mono tabular-nums">' +
+                    String(idx + 1).padStart(2, '0') +
+                    '</span><span>·</span>' +
+                    '            <span style="font-weight:500;color:#334155;">' +
+                    esc(g.subject) +
+                    '</span><span>·</span>' +
+                    '            <span>' +
+                    esc(host) +
+                    '</span>' +
+                    '          </div>' +
+                    '        </div>' +
+                    '      </div>' +
+                    (!g.isDefault
+                      ? '<button type="button" class="icon-btn danger" data-del-game="' +
+                        esc(g.id) +
+                        '" title="Oyunu sil">' +
+                        ICONS.trash +
+                        '</button>'
+                      : '') +
+                    '    </div>' +
+                    (g.description
+                      ? '<p style="margin:10px 0 0;font-size:14px;color:#475569;line-height:1.55;">' +
+                        esc(g.description) +
+                        '</p>'
+                      : '') +
+                    '  </div>' +
+                    '  <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:14px;border-top:1px solid #f1f5f9;">' +
+                    '    <a href="' +
+                    esc(g.url) +
+                    '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">' +
+                    ICONS.external +
+                    '<span>Oyunu Aç</span></a>' +
+                    '    <button type="button" class="btn btn-outline" data-copy-game="' +
+                    esc(g.id) +
+                    '">' +
+                    (isCopied ? ICONS.check : ICONS.copy) +
+                    '<span>' +
+                    (isCopied ? 'Kopyalandı' : 'Linki Kopyala') +
+                    '</span></button>' +
+                    '  </div>' +
+                    '</div>'
+                  );
+                })
+                .join('') +
+              '</div>';
+          }
+
+          return (
+            '<div class="section-stack">' +
+            '  <div class="card">' +
+            '    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">' +
+            '      <div>' +
+            '        <h2 style="margin:0;font-size:18px;font-weight:600;">Oyunlarım</h2>' +
+            '        <p style="margin:4px 0 0;font-size:13px;color:#64748b;">Dersleriniz için hazırladığınız eğitim oyunlarına buradan tek tıkla ulaşabilir ve yenilerini ekleyebilirsiniz.</p>' +
+            '      </div>' +
+            '      <button type="button" id="toggle-add-game-btn" class="btn btn-primary">' +
+            (state.showAddGameForm ? ICONS.x : ICONS.plus) +
+            '<span>' +
+            (state.showAddGameForm ? 'Formu Kapat' : 'Yeni Oyun Ekle') +
+            '</span></button>' +
+            '    </div>' +
+            (state.showAddGameForm
+              ? '<form id="add-game-form" style="margin-top:18px;padding-top:18px;border-top:1px solid #f1f5f9;display:flex;flex-direction:column;gap:12px;">' +
+                '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">' +
+                '    <input id="game-title-input" type="text" required class="input-control input-subtle" placeholder="Oyun adı (örn. Algoritma Bulmacası)" />' +
+                '    <input id="game-subject-input" type="text" class="input-control input-subtle" placeholder="Ders / Konu (örn. Programlama)" />' +
+                '    <input id="game-url-input" type="url" required class="input-control input-subtle" placeholder="Oyun bağlantısı (https://...)" />' +
+                '  </div>' +
+                '  <div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+                '    <input id="game-desc-input" type="text" class="input-control input-subtle" style="flex:1;min-width:220px;" placeholder="Kısa açıklama (isteğe bağlı)" />' +
+                '    <button type="submit" class="btn btn-dark">' +
+                ICONS.check +
+                '<span>Oyunu Kaydet</span></button>' +
+                '  </div>' +
+                '</form>'
+              : '') +
+            '  </div>' +
+            '  <div class="card" style="display:flex;flex-direction:column;gap:20px;">' +
+            '    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
+            '      <div class="input-wrap" style="width:260px;">' +
+            '        <span class="input-icon-left">' +
+            ICONS.search +
+            '</span>' +
+            '        <input id="game-search-input" type="text" class="input-control input-subtle has-left" value="' +
+            esc(state.gameSearch) +
+            '" placeholder="Oyunlarda ara..." />' +
+            '      </div>' +
+            '      <span class="font-mono tabular-nums" style="font-size:12px;color:#64748b;">' +
+            list.length +
+            ' kayıtlı oyun</span>' +
+            '    </div>' +
+            cardsHtml +
+            '  </div>' +
+            '</div>'
+          );
+        }
+
+        function renderOverviewHtml() {
+          var stuUrl = normalizeUrl(state.links.studentTrackerUrl);
+          var archUrl = normalizeUrl(state.links.archiveFolderUrl);
+          var firstGame = state.games[0];
+          var lastGame = state.games[state.games.length - 1];
+          var stuNames = state.students.rows
+            .map(function (r) {
+              return r.name;
+            })
+            .join(', ');
+
+          return (
+            '<div class="section-stack">' +
+            '  <div class="grid-overview-top">' +
+            renderClockCalendarHtml(true) +
+            renderNotesHtml(true) +
+            '  </div>' +
+            '  <div class="grid-3">' +
+            '    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">' +
+            '      <div>' +
+            '        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+            '          <h2 style="margin:0;font-size:16px;font-weight:600;">Öğrenci Takip</h2>' +
+            '          <span class="font-mono tabular-nums" style="font-size:12px;color:#64748b;">' +
+            state.students.rows.length +
+            ' öğrenci</span>' +
+            '        </div>' +
+            '        <p style="margin:6px 0 0;font-size:14px;color:#64748b;">Kayıtlı öğrenciler: <strong style="color:#1e293b;font-weight:500;">' +
+            esc(stuNames) +
+            '</strong></p>' +
+            '      </div>' +
+            '      <div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '        <button type="button" class="btn btn-primary" data-go-sec="students"><span>Çizelgeyi Aç</span>' +
+            ICONS.arrowRight +
+            '</button>' +
+            (stuUrl
+              ? '<a href="' +
+                esc(stuUrl) +
+                '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">' +
+                ICONS.external +
+                '<span>Harici Linki Aç</span></a>'
+              : '') +
+            '      </div>' +
+            '    </div>' +
+            '    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">' +
+            '      <div>' +
+            '        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+            '          <h2 style="margin:0;font-size:16px;font-weight:600;">Arşivim — Yapay Zeka Paylaşımlarım</h2>' +
+            '          <span class="font-mono tabular-nums" style="font-size:12px;color:#64748b;">' +
+            state.archiveImages.length +
+            ' görsel</span>' +
+            '        </div>' +
+            '        <p style="margin:6px 0 0;font-size:14px;color:#64748b;">Oluşturduğunuz görselleri saklayın veya harici arşiv klasörünüze doğrudan erişin.</p>' +
+            '      </div>' +
+            '      <div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '        <button type="button" class="btn btn-dark" data-go-sec="archive"><span>Arşivi Görüntüle</span>' +
+            ICONS.arrowRight +
+            '</button>' +
+            (archUrl
+              ? '<a href="' +
+                esc(archUrl) +
+                '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">' +
+                ICONS.external +
+                '<span>Klasör Linkini Aç</span></a>'
+              : '') +
+            '      </div>' +
+            '    </div>' +
+            '    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">' +
+            '      <div>' +
+            '        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+            '          <h2 style="margin:0;font-size:16px;font-weight:600;">Oyunlarım</h2>' +
+            '          <span class="font-mono tabular-nums" style="font-size:12px;color:#64748b;">' +
+            state.games.length +
+            ' oyun</span>' +
+            '        </div>' +
+            '        <p style="margin:6px 0 0;font-size:14px;color:#64748b;">Son eklenen: <strong style="color:#1e293b;font-weight:500;">' +
+            esc(lastGame ? lastGame.title : 'Henüz oyun yok') +
+            '</strong></p>' +
+            '      </div>' +
+            '      <div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '        <button type="button" class="btn btn-dark" data-go-sec="games"><span>Oyunları Aç</span>' +
+            ICONS.arrowRight +
+            '</button>' +
+            (firstGame
+              ? '<a href="' +
+                esc(firstGame.url) +
+                '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">' +
+                ICONS.external +
+                '<span>İlk Oyunu Başlat</span></a>'
+              : '') +
+            '      </div>' +
+            '    </div>' +
+            '  </div>' +
+            '</div>'
+          );
+        }
+
+        function renderApp() {
+          var meta = {
+            overview: {
+              title: 'Genel Bakış',
+              sub: 'Saat, takvim, ders notları ve hızlı erişim alanı',
+            },
+            students: {
+              title: 'Öğrenci Takip',
+              sub: 'Sınıf değerlendirme çizelgesi ve harici takip bağlantısı',
+            },
+            archive: {
+              title: 'Arşivim',
+              sub: 'Yapay Zeka Paylaşımlarım ve görsel klasörü',
+            },
+            games: {
+              title: 'Oyunlarım',
+              sub: 'Dersler için hazırlanan etkileşimli eğitim oyunları',
+            },
+            notes: {
+              title: 'Takvim ve Notlar',
+              sub: 'Tarihe bağlı ders notları, ödevler ve hatırlatmalar',
+            },
+          }[state.section];
+
+          var stuUrl = normalizeUrl(state.links.studentTrackerUrl);
+          var archUrl = normalizeUrl(state.links.archiveFolderUrl);
+          var firstGameUrl = state.games[0] ? state.games[0].url : '';
+          var headerTime = new Date().toLocaleTimeString('tr-TR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          });
+
+          var mainContent = '';
+          if (state.section === 'overview') mainContent = renderOverviewHtml();
+          else if (state.section === 'students') mainContent = renderStudentsHtml();
+          else if (state.section === 'archive') mainContent = renderArchiveHtml();
+          else if (state.section === 'games') mainContent = renderGamesHtml();
+          else if (state.section === 'notes') {
+            mainContent =
+              '<div class="grid-overview-top">' +
+              renderClockCalendarHtml(false) +
+              renderNotesHtml(false) +
+              '</div>';
+          }
+
+          appEl.innerHTML =
+            '<div class="app-shell">' +
+            (state.mobileMenuOpen
+              ? '<div id="sidebar-backdrop" class="sidebar-backdrop"></div>'
+              : '') +
+            '  <aside class="sidebar' +
+            (state.mobileMenuOpen ? ' open' : '') +
+            '">' +
+            '    <div class="sidebar-top">' +
+            '      <div class="sidebar-brand">' +
+            '        <div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+            '          <div class="brand-icon-sm">' +
+            ICONS.book +
+            '</div>' +
+            '          <span class="sidebar-brand-name">Burak Öğretmen</span>' +
+            '        </div>' +
+            '        <button type="button" id="close-menu-btn" class="icon-btn mobile-only" aria-label="Menüyü kapat">' +
+            ICONS.x +
+            '</button>' +
+            '      </div>' +
+            '      <nav class="nav-list" aria-label="Ana menü">' +
+            '        <button type="button" class="nav-btn' +
+            (state.section === 'overview' ? ' active' : '') +
+            '" data-go-sec="overview">' +
+            ICONS.dashboard +
+            '<span>Genel Bakış</span></button>' +
+            '        <div class="nav-group-label">Sınıf ve Dosyalar</div>' +
+            '        <div class="nav-row">' +
+            '          <button type="button" class="nav-btn ' +
+            (state.section === 'students' ? 'active' : 'highlight') +
+            '" data-go-sec="students">' +
+            ICONS.users +
+            '<span>Öğrenci Takip</span></button>' +
+            (stuUrl
+              ? '<a href="' +
+                esc(stuUrl) +
+                '" target="_blank" rel="noopener noreferrer" class="nav-ext-btn blue" title="Öğrenci Takip Harici Linkini Aç">' +
+                ICONS.external +
+                '</a>'
+              : '') +
+            '        </div>' +
+            '        <div class="nav-row">' +
+            '          <button type="button" class="nav-btn' +
+            (state.section === 'archive' ? ' active' : '') +
+            '" data-go-sec="archive">' +
+            ICONS.archive +
+            '<span>Arşivim</span></button>' +
+            (archUrl
+              ? '<a href="' +
+                esc(archUrl) +
+                '" target="_blank" rel="noopener noreferrer" class="nav-ext-btn" title="Arşiv Klasör Linkini Aç">' +
+                ICONS.external +
+                '</a>'
+              : '') +
+            '        </div>' +
+            '        <div class="nav-row">' +
+            '          <button type="button" class="nav-btn' +
+            (state.section === 'games' ? ' active' : '') +
+            '" data-go-sec="games">' +
+            ICONS.gamepad +
+            '<span>Oyunlarım</span></button>' +
+            (firstGameUrl
+              ? '<a href="' +
+                esc(firstGameUrl) +
+                '" target="_blank" rel="noopener noreferrer" class="nav-ext-btn" title="İlk Oyunu Aç">' +
+                ICONS.external +
+                '</a>'
+              : '') +
+            '        </div>' +
+            '        <button type="button" class="nav-btn' +
+            (state.section === 'notes' ? ' active' : '') +
+            '" data-go-sec="notes">' +
+            ICONS.calendar +
+            '<span>Takvim ve Notlar</span></button>' +
+            '      </nav>' +
+            '    </div>' +
+            '    <div class="sidebar-footer">' +
+            '      <div class="account-row"><span>Aktif Hesap</span><span class="account-name">Burak</span></div>' +
+            '      <button type="button" id="logout-btn" class="btn btn-outline" style="width:100%;">' +
+            ICONS.logout +
+            '<span>Çıkış Yap</span></button>' +
+            '    </div>' +
+            '  </aside>' +
+            '  <div class="main-col">' +
+            '    <header class="topbar">' +
+            '      <div class="topbar-left">' +
+            '        <button type="button" id="open-menu-btn" class="icon-btn mobile-only" aria-label="Menüyü aç">' +
+            ICONS.menu +
+            '</button>' +
+            '        <div style="min-width:0;">' +
+            '          <h1 class="topbar-title">' +
+            esc(meta.title) +
+            '</h1>' +
+            '          <p class="topbar-sub">' +
+            esc(meta.sub) +
+            '</p>' +
+            '        </div>' +
+            '      </div>' +
+            '      <div class="topbar-right">' +
+            '        <span id="header-clock" class="header-clock">' +
+            headerTime +
+            '</span>' +
+            '        <button type="button" class="btn btn-primary" data-go-sec="notes">' +
+            ICONS.plus +
+            '<span>Yeni Not</span></button>' +
+            '      </div>' +
+            '    </header>' +
+            '    <main class="main-viewport">' +
+            mainContent +
+            '</main>' +
+            '  </div>' +
+            '</div>';
+
+          bindAppEvents();
+        }
+
+        function bindAppEvents() {
+          // Navigation
+          appEl.querySelectorAll('[data-go-sec]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.section = btn.getAttribute('data-go-sec');
+              state.mobileMenuOpen = false;
+              render();
+            });
+          });
+
+          var openMenu = document.getElementById('open-menu-btn');
+          var closeMenu = document.getElementById('close-menu-btn');
+          var backdrop = document.getElementById('sidebar-backdrop');
+          if (openMenu) {
+            openMenu.addEventListener('click', function () {
+              state.mobileMenuOpen = true;
+              render();
+            });
+          }
+          if (closeMenu) {
+            closeMenu.addEventListener('click', function () {
+              state.mobileMenuOpen = false;
+              render();
+            });
+          }
+          if (backdrop) {
+            backdrop.addEventListener('click', function () {
+              state.mobileMenuOpen = false;
+              render();
+            });
+          }
+
+          var logoutBtn = document.getElementById('logout-btn');
+          if (logoutBtn) {
+            logoutBtn.addEventListener('click', function () {
+              state.authenticated = false;
+              state.section = 'overview';
+              try {
+                localStorage.removeItem(AUTH_KEY);
+              } catch (e) {}
+              render();
+            });
+          }
+
+          // Calendar events
+          var prevBtn = document.getElementById('cal-prev-btn');
+          var nextBtn = document.getElementById('cal-next-btn');
+          var todayBtn = document.getElementById('cal-today-btn');
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function () {
+              state.viewMonth = new Date(
+                state.viewMonth.getFullYear(),
+                state.viewMonth.getMonth() - 1,
+                1
+              );
+              render();
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function () {
+              state.viewMonth = new Date(
+                state.viewMonth.getFullYear(),
+                state.viewMonth.getMonth() + 1,
+                1
+              );
+              render();
+            });
+          }
+          if (todayBtn) {
+            todayBtn.addEventListener('click', function () {
+              var now = new Date();
+              state.viewMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+              state.selectedDate = formatDateKey(now);
+              render();
+            });
+          }
+          appEl.querySelectorAll('[data-cal-date]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.selectedDate = btn.getAttribute('data-cal-date');
+              render();
+            });
+          });
+
+          // Notes events
+          appEl.querySelectorAll('[data-note-cat]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.noteCategoryDraft = btn.getAttribute('data-note-cat');
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-note-filter]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.noteFilterCategory = btn.getAttribute('data-note-filter');
+              render();
+            });
+          });
+          var dateFilterBtn = document.getElementById('note-date-filter-btn');
+          if (dateFilterBtn) {
+            dateFilterBtn.addEventListener('click', function () {
+              state.noteFilterByDate = !state.noteFilterByDate;
+              render();
+            });
+          }
+          var noteSearch = document.getElementById('note-search-input');
+          if (noteSearch) {
+            noteSearch.addEventListener('input', function () {
+              var pos = noteSearch.selectionStart;
+              state.noteSearch = noteSearch.value;
+              render();
+              var el = document.getElementById('note-search-input');
+              if (el) {
+                el.focus();
+                el.setSelectionRange(pos, pos);
+              }
+            });
+          }
+          var noteTitleInp = document.getElementById('note-title-input');
+          var noteContentInp = document.getElementById('note-content-input');
+          if (noteTitleInp) {
+            noteTitleInp.addEventListener('input', function () {
+              state.noteTitleDraft = noteTitleInp.value;
+            });
+          }
+          if (noteContentInp) {
+            noteContentInp.addEventListener('input', function () {
+              state.noteContentDraft = noteContentInp.value;
+            });
+          }
+          var addNoteForm = document.getElementById('add-note-form');
+          if (addNoteForm) {
+            addNoteForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var t = document.getElementById('note-title-input').value.trim();
+              var c = document.getElementById('note-content-input').value.trim();
+              var d = document.getElementById('note-date-input').value || state.selectedDate;
+              if (!t && !c) return;
+              var now = Date.now();
+              state.notes.unshift({
+                id: 'note-' + now + '-' + Math.random().toString(36).slice(2, 7),
+                title: t || 'Başlıksız Not',
+                content: c,
+                category: state.noteCategoryDraft,
+                date: d,
+                pinned: false,
+                createdAt: now,
+                updatedAt: now,
+              });
+              state.noteTitleDraft = '';
+              state.noteContentDraft = '';
+              safeJsonSave(NOTES_KEY, state.notes);
+              render();
+            });
+          }
+          appEl.querySelectorAll('[data-pin-note]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-pin-note');
+              state.notes = state.notes.map(function (n) {
+                return n.id === id ? Object.assign({}, n, { pinned: !n.pinned }) : n;
+              });
+              safeJsonSave(NOTES_KEY, state.notes);
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-del-note]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-del-note');
+              state.notes = state.notes.filter(function (n) {
+                return n.id !== id;
+              });
+              safeJsonSave(NOTES_KEY, state.notes);
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-edit-note]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.editingNoteId = btn.getAttribute('data-edit-note');
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-cancel-edit-note]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.editingNoteId = null;
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-save-edit-note]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-save-edit-note');
+              var t = document.getElementById('edit-note-title').value.trim();
+              var c = document.getElementById('edit-note-content').value.trim();
+              var d = document.getElementById('edit-note-date').value;
+              var cat = document.getElementById('edit-note-cat').value;
+              state.notes = state.notes.map(function (n) {
+                return n.id === id
+                  ? Object.assign({}, n, {
+                      title: t || 'Başlıksız Not',
+                      content: c,
+                      date: d,
+                      category: cat,
+                      updatedAt: Date.now(),
+                    })
+                  : n;
+              });
+              state.editingNoteId = null;
+              safeJsonSave(NOTES_KEY, state.notes);
+              render();
+            });
+          });
+
+          // Student Tracker events
+          var toggleStuLink = document.getElementById('toggle-stu-link-btn');
+          if (toggleStuLink) {
+            toggleStuLink.addEventListener('click', function () {
+              state.editingStudentLink = !state.editingStudentLink;
+              render();
+            });
+          }
+          var stuLinkForm = document.getElementById('stu-link-form');
+          if (stuLinkForm) {
+            stuLinkForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var val = normalizeUrl(document.getElementById('stu-link-input').value);
+              state.links.studentTrackerUrl = val;
+              safeJsonSave(LINKS_KEY, state.links);
+              state.editingStudentLink = false;
+              state.studentLinkSaved = true;
+              render();
+              window.setTimeout(function () {
+                state.studentLinkSaved = false;
+                render();
+              }, 2200);
+            });
+          }
+          var stuSearch = document.getElementById('stu-search-input');
+          if (stuSearch) {
+            stuSearch.addEventListener('input', function () {
+              var pos = stuSearch.selectionStart;
+              state.studentSearch = stuSearch.value;
+              render();
+              var el = document.getElementById('stu-search-input');
+              if (el) {
+                el.focus();
+                el.setSelectionRange(pos, pos);
+              }
+            });
+          }
+          appEl.querySelectorAll('[data-cell-row]').forEach(function (inp) {
+            inp.addEventListener('input', function () {
+              var rId = inp.getAttribute('data-cell-row');
+              var col = inp.getAttribute('data-cell-col');
+              state.students.rows = state.students.rows.map(function (r) {
+                if (r.id !== rId) return r;
+                var nextCells = Object.assign({}, r.cells);
+                nextCells[col] = inp.value;
+                return Object.assign({}, r, { cells: nextCells });
+              });
+              safeJsonSave(STUDENTS_KEY, state.students);
+              inp.className =
+                'cell-input' +
+                (inp.value === '+'
+                  ? ' mark-plus'
+                  : inp.value === '-'
+                  ? ' mark-minus'
+                  : inp.value.toUpperCase() === 'G'
+                  ? ' mark-absent'
+                  : '');
+            });
+            inp.addEventListener('change', function () {
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-cycle-row]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var rId = btn.getAttribute('data-cycle-row');
+              var col = btn.getAttribute('data-cycle-col');
+              var seq = ['', '+', '-', 'G'];
+              state.students.rows = state.students.rows.map(function (r) {
+                if (r.id !== rId) return r;
+                var cur = r.cells[col] || '';
+                var idx = seq.indexOf(cur);
+                var nextVal = idx === -1 ? '+' : seq[(idx + 1) % seq.length];
+                var nextCells = Object.assign({}, r.cells);
+                nextCells[col] = nextVal;
+                return Object.assign({}, r, { cells: nextCells });
+              });
+              safeJsonSave(STUDENTS_KEY, state.students);
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-del-stu]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var rId = btn.getAttribute('data-del-stu');
+              state.students.rows = state.students.rows.filter(function (r) {
+                return r.id !== rId;
+              });
+              safeJsonSave(STUDENTS_KEY, state.students);
+              render();
+            });
+          });
+          var addStuForm = document.getElementById('add-stu-form');
+          if (addStuForm) {
+            addStuForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var name = document
+                .getElementById('new-stu-input')
+                .value.trim()
+                .toLocaleUpperCase('tr-TR');
+              if (!name) return;
+              state.students.rows.push({
+                id: 'stu-' + Date.now(),
+                name: name,
+                cells: {},
+              });
+              safeJsonSave(STUDENTS_KEY, state.students);
+              render();
+            });
+          }
+          var addColForm = document.getElementById('add-col-form');
+          if (addColForm) {
+            addColForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var label =
+                document.getElementById('new-col-input').value.trim() ||
+                String(state.students.columns.length + 1);
+              if (state.students.columns.indexOf(label) !== -1) return;
+              state.students.columns.push(label);
+              safeJsonSave(STUDENTS_KEY, state.students);
+              render();
+            });
+          }
+          var resetCsvBtn = document.getElementById('reset-csv-btn');
+          if (resetCsvBtn) {
+            resetCsvBtn.addEventListener('click', function () {
+              fetch(CSV_PATH)
+                .then(function (r) {
+                  return r.ok ? r.text() : '';
+                })
+                .then(function (txt) {
+                  state.students = txt
+                    ? parseStudentCsv(txt)
+                    : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+                  safeJsonSave(STUDENTS_KEY, state.students);
+                  render();
+                })
+                .catch(function () {
+                  state.students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+                  safeJsonSave(STUDENTS_KEY, state.students);
+                  render();
+                });
+            });
+          }
+          var exportCsvBtn = document.getElementById('export-csv-btn');
+          if (exportCsvBtn) {
+            exportCsvBtn.addEventListener('click', function () {
+              var header = ['AD SOYAD'].concat(state.students.columns).join(',');
+              var lines = state.students.rows.map(function (r) {
+                var vals = state.students.columns.map(function (c) {
+                  var v = r.cells[c] || '';
+                  return v.indexOf(',') !== -1 ? '"' + v + '"' : v;
+                });
+                return [r.name].concat(vals).join(',');
+              });
+              var blob = new Blob(['\uFEFF' + [header].concat(lines).join('\n')], {
+                type: 'text/csv;charset=utf-8;',
+              });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              a.setAttribute('download', 'Ogrenci_Takip.csv');
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+            });
+          }
+
+          // Archive events
+          var toggleArchLink = document.getElementById('toggle-arch-link-btn');
+          if (toggleArchLink) {
+            toggleArchLink.addEventListener('click', function () {
+              state.editingArchiveLink = !state.editingArchiveLink;
+              render();
+            });
+          }
+          var archLinkForm = document.getElementById('arch-link-form');
+          if (archLinkForm) {
+            archLinkForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var val = normalizeUrl(document.getElementById('arch-link-input').value);
+              state.links.archiveFolderUrl = val;
+              safeJsonSave(LINKS_KEY, state.links);
+              state.editingArchiveLink = false;
+              state.archiveLinkSaved = true;
+              render();
+              window.setTimeout(function () {
+                state.archiveLinkSaved = false;
+                render();
+              }, 2200);
+            });
+          }
+          var pickBtn = document.getElementById('pick-img-btn');
+          var pickBtnTop = document.getElementById('pick-img-btn-top');
+          var fileInput = document.getElementById('arch-file-input');
+          var uploadCat = document.getElementById('arch-upload-cat');
+          if (uploadCat) {
+            uploadCat.addEventListener('change', function () {
+              state.archiveUploadCategory = uploadCat.value;
+            });
+          }
+          if (pickBtn && fileInput) {
+            pickBtn.addEventListener('click', function () {
+              fileInput.click();
+            });
+          }
+          if (pickBtnTop && fileInput) {
+            pickBtnTop.addEventListener('click', function () {
+              fileInput.click();
+            });
+          }
+          function handleImageFiles(fileList) {
+            if (!fileList || fileList.length === 0) return;
+            var arr = Array.prototype.slice.call(fileList).filter(function (f) {
+              return f.type.indexOf('image/') === 0;
+            });
+            arr.forEach(function (file) {
+              var reader = new FileReader();
+              reader.onload = function () {
+                var imgObj = {
+                  id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+                  title: file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ') || 'Görsel',
+                  category: state.archiveUploadCategory,
+                  dataUrl: String(reader.result || ''),
+                  fileName: file.name,
+                  sizeBytes: file.size,
+                  addedAt: Date.now(),
+                };
+                saveArchiveImage(imgObj)
+                  .catch(function () {})
+                  .finally(function () {
+                    state.archiveImages.unshift(imgObj);
+                    render();
+                  });
+              };
+              reader.readAsDataURL(file);
+            });
+          }
+          if (fileInput) {
+            fileInput.addEventListener('change', function () {
+              handleImageFiles(fileInput.files);
+              fileInput.value = '';
+            });
+          }
+          var dropzone = document.getElementById('archive-dropzone');
+          if (dropzone) {
+            dropzone.addEventListener('dragover', function (e) {
+              e.preventDefault();
+              dropzone.classList.add('dragging');
+            });
+            dropzone.addEventListener('dragleave', function () {
+              dropzone.classList.remove('dragging');
+            });
+            dropzone.addEventListener('drop', function (e) {
+              e.preventDefault();
+              dropzone.classList.remove('dragging');
+              handleImageFiles(e.dataTransfer.files);
+            });
+          }
+          var archSearch = document.getElementById('arch-search-input');
+          if (archSearch) {
+            archSearch.addEventListener('input', function () {
+              var pos = archSearch.selectionStart;
+              state.archiveSearch = archSearch.value;
+              render();
+              var el = document.getElementById('arch-search-input');
+              if (el) {
+                el.focus();
+                el.setSelectionRange(pos, pos);
+              }
+            });
+          }
+          appEl.querySelectorAll('[data-arch-filter]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.archiveFilterCategory = btn.getAttribute('data-arch-filter');
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-del-img]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-del-img');
+              deleteArchiveImage(id).catch(function () {});
+              state.archiveImages = state.archiveImages.filter(function (i) {
+                return i.id !== id;
+              });
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-zoom-img]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.lightboxImageId = btn.getAttribute('data-zoom-img');
+              render();
+            });
+          });
+          var lbBack = document.getElementById('lightbox-backdrop');
+          var lbClose = document.getElementById('close-lightbox-btn');
+          if (lbBack) {
+            lbBack.addEventListener('click', function (e) {
+              if (e.target === lbBack) {
+                state.lightboxImageId = null;
+                render();
+              }
+            });
+          }
+          if (lbClose) {
+            lbClose.addEventListener('click', function () {
+              state.lightboxImageId = null;
+              render();
+            });
+          }
+
+          // Games events
+          var toggleAddGame = document.getElementById('toggle-add-game-btn');
+          if (toggleAddGame) {
+            toggleAddGame.addEventListener('click', function () {
+              state.showAddGameForm = !state.showAddGameForm;
+              render();
+            });
+          }
+          var addGameForm = document.getElementById('add-game-form');
+          if (addGameForm) {
+            addGameForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var t = document.getElementById('game-title-input').value.trim();
+              var s = document.getElementById('game-subject-input').value.trim();
+              var u = normalizeUrl(document.getElementById('game-url-input').value);
+              var d = document.getElementById('game-desc-input').value.trim();
+              if (!t || !u) return;
+              state.games.push({
+                id: 'game-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                title: t,
+                url: u,
+                subject: s || 'Eğitim Oyunu',
+                description: d || undefined,
+                addedAt: Date.now(),
+              });
+              safeJsonSave(GAMES_KEY, state.games);
+              state.showAddGameForm = false;
+              render();
+            });
+          }
+          var gameSearch = document.getElementById('game-search-input');
+          if (gameSearch) {
+            gameSearch.addEventListener('input', function () {
+              var pos = gameSearch.selectionStart;
+              state.gameSearch = gameSearch.value;
+              render();
+              var el = document.getElementById('game-search-input');
+              if (el) {
+                el.focus();
+                el.setSelectionRange(pos, pos);
+              }
+            });
+          }
+          appEl.querySelectorAll('[data-del-game]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-del-game');
+              state.games = state.games.filter(function (g) {
+                return g.id !== id;
+              });
+              safeJsonSave(GAMES_KEY, state.games);
+              render();
+            });
+          });
+          appEl.querySelectorAll('[data-copy-game]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-copy-game');
+              var g = state.games.find(function (item) {
+                return item.id === id;
+              });
+              if (!g) return;
+              function markCopied() {
+                state.copiedGameId = id;
+                render();
+                window.setTimeout(function () {
+                  state.copiedGameId = null;
+                  render();
+                }, 1800);
+              }
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(g.url).then(markCopied).catch(function () {});
+              } else {
+                var ta = document.createElement('textarea');
+                ta.value = g.url;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                  document.execCommand('copy');
+                  markCopied();
+                } catch (err) {}
+                document.body.removeChild(ta);
+              }
+            });
+          });
+        }
+
+        function render() {
+          if (!state.authenticated) renderLogin();
+          else renderApp();
+        }
+
+        if (state.authenticated) {
+          initAfterAuth();
+        }
+        render();
+      })();
+    </script>
   </body>
 </html>
-
